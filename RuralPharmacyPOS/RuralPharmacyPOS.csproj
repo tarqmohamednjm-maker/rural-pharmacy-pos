@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <CscToolPath>..\packages\Microsoft.Net.Compilers.Toolset.4.8.0\tasks\net472</CscToolPath>
+    <CscToolExe>csc.exe</CscToolExe>
+    <LangVersion>latest</LangVersion>
+    <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProjectGuid>{A1B2C3D4-E5F6-4789-ABCD-100000000001}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>RuralPharmacyPOS</RootNamespace>
+    <AssemblyName>RuralPharmacyPOS</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Prefer32Bit>true</Prefer32Bit>
+    <ApplicationIcon>Assets\pharmacy.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\x86\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\x86\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.SQLite">
+      <HintPath>..\packages\Stub.System.Data.SQLite.Core.NetFramework.1.0.118\lib\net46\System.Data.SQLite.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AppContext.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Controls\DynamicFieldsPanel.cs" />
+    <Compile Include="Data\ArabicTextNormalizer.cs" />
+    <Compile Include="Data\BatchRepository.cs" />
+    <Compile Include="Data\CustomFieldRepository.cs" />
+    <Compile Include="Data\DbConnectionFactory.cs" />
+    <Compile Include="Data\DrugRepository.cs" />
+    <Compile Include="Data\Models.cs" />
+    <Compile Include="Data\PatientRepository.cs" />
+    <Compile Include="Data\PrescriptionRepository.cs" />
+    <Compile Include="Data\SalesRepository.cs" />
+    <Compile Include="Data\SchemaInitializer.cs" />
+    <Compile Include="Data\Phase2Repository.cs" />
+    <Compile Include="UI\AlternativesView.cs" />
+    <Compile Include="UI\CreditCollectionView.cs" />
+    <Compile Include="UI\CustomFieldsView.cs" />
+    <Compile Include="UI\ExpiryAndShortagesView.cs" />
+    <Compile Include="UI\MainShellForm.cs" />
+    <Compile Include="UI\PatientManagerView.cs" />
+    <Compile Include="UI\PosSaleView.cs" />
+    <Compile Include="UI\PrescriptionView.cs" />
+    <Compile Include="UI\QuickAddPatientDialog.cs" />
+    <Compile Include="UI\PriceSyncView.cs" />
+    <Compile Include="UI\ReturnSaleView.cs" />
+    <Compile Include="UI\RtlUiFactory.cs" />
+    <Compile Include="UI\ShiftCloseAndBackupView.cs" />
+    <Compile Include="UI\StockReceivingView.cs" />
+    <Compile Include="Services\AuditService.cs" />
+    <Compile Include="Services\AutoBackupService.cs" />
+    <Compile Include="Services\BackupService.cs" />
+    <Compile Include="Services\BarcodeCacheService.cs" />
+    <Compile Include="Services\DosageLabelService.cs" />
+    <Compile Include="Services\PriceSyncService.cs" />
+    <Compile Include="Services\ReceiptPrinterService.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Assets\pharmacy.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\packages\Stub.System.Data.SQLite.Core.NetFramework.1.0.118\build\net46\x86\SQLite.Interop.dll">
+      <Link>x86\SQLite.Interop.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

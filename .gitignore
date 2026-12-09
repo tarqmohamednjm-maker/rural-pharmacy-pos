@@ -1,0 +1,8 @@
+﻿bin/
+obj/
+packages/
+*.db
+*.db-wal
+*.db-shm
+*.db.gz
+.vs/
